@@ -36,12 +36,26 @@ class NavigationPage:
         '//android.widget.HorizontalScrollView[@resource-id="com.crrepa.band.zerofit:id/tl_tab"]/android.widget.LinearLayout/android.widget.LinearLayout[1]/android.widget.RelativeLayout'
     )
 
-    NOT_NOW = (
+    NOTIFICATION_POPUP = (
         AppiumBy.XPATH,
-        '//*[@text="Not now"]'
+        '//*[contains(@text, "ZERO Health wants to send you notifications")]'
+    )
+
+    NOT_NOW = (
+        AppiumBy.ID,
+        "com.crrepa.band.zerofit:id/btn_not_now"
     )
 
     # Reusable methods
+    def verify_notification_popup(self):
+        popup_message = self.wait.until(
+            EC.visibility_of_element_located(self.NOTIFICATION_POPUP)
+        )
+        assert popup_message.is_displayed()
+
+    def click_not_now_button(self):
+        self.click_element(self.NOT_NOW)
+
     def handle_not_now_popup(self):
         popup = self.driver.find_elements(*self.NOT_NOW)
 

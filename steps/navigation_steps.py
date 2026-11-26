@@ -9,6 +9,9 @@ scenarios("../features/navigation.feature")
 @given("the ZeroFit application is launched")
 def application_launched(driver):
     assert driver.current_package == "com.crrepa.band.zerofit"
+    navigation_page = NavigationPage(driver)
+    navigation_page.verify_notification_popup()
+    navigation_page.click_not_now_button()
 
 
 @when("the user clicks the first bottom navigation item")
